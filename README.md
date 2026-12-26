@@ -1,0 +1,32 @@
+# Harvest Friends Continuum
+
+Canon timeline, design notes, and standalone HTML viewers for the **Harvest Friends** (*Food Animals*) series. Each game in the series tells one slice of the same story, anchored around **Year 0** when the Green Ark seals.
+
+## Viewers
+
+Open either HTML file directly in a browser (fonts and art are embedded, with no build step or server required):
+
+| Canon timeline viewer (`timeline.html`) | Side-by-side layout comparison (`compare.html`) |
+|---|---|
+| ![Harvest Friends Continuum — interactive chapter timeline viewer](docs/screenshots/timeline.png) | ![Harvest Friends Continuum — side-by-side story chapters and game columns comparison](docs/screenshots/compare.png) |
+
+## What is in this repo
+
+| File | Description |
+|---|---|
+| [`TIMELINE.md`](TIMELINE.md) | Master canon timeline across the series: story order, Mermaid flow, age-by-age beats, side stories, recurring threads, and source pointers |
+| [`STAYING_FRESH.md`](STAYING_FRESH.md) | Design outline for *Harvest Friends: Staying Fresh* (proposed, not canon) — real-time winter survival along the north road after *Revolt*, implemented in `project-food-animals-survival` |
+| [`timeline.html`](timeline.html) | Self-contained interactive viewer with chapter jump list, thread filters (`Regrowth`, `War pilots`, `T.A.B.S. / Tabs`, etc.), overview, subway map, thread grid, proposed placements, and conflicts tabs |
+| [`compare.html`](compare.html) | Self-contained side-by-side layout comparison between story chapters (presentation view) and game columns (writing reference) |
+
+## Series order at a glance
+
+1. ***The Loaf That Never Ran Out*** (`animal-wars` opening storybook) — undated origin legend of the bread tortoise.
+2. ***Food Animals: Revolt*** (`animals-revolt`) — before Year -3 *(proposed)*; Paz, Crumb, Kettle, Nori, Udon, and T.A.B.S.'s first refusal.
+3. ***Off the Menu*** (`animals-battle`) — 38 months before Year 0 to Year 0; the culinary Titan war and the sealing of the Green Ark.
+4. ***Project Animal Food Fight*** (`animal-food-fight`) — Year 184; the waking and the fall of the Overmind.
+5. ***Harvest Protocol*** (`harvest-protocol`) — about Year 185; the Long Table and severing the Chorus.
+6. ***Harvest Friends TCG: The Ghost Press*** (`animal-card-collector`) — months after *Harvest*; Press-00 and opening the Ark onto the harbor.
+7. ***Food Wars*** (`animal-wars`) — automated war-frame training lab that kept running after the war *(proposed)*.
+
+See [`TIMELINE.md`](TIMELINE.md) for the complete beat sheet and source file index.

@@ -15,6 +15,7 @@ const textFiles = [
   '.editorconfig',
   'tools/check.mjs',
   '.github/workflows/ci.yml',
+  '.github/workflows/pages.yml',
   '.github/dependabot.yml',
 ];
 

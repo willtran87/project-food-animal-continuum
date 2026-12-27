@@ -2,7 +2,7 @@
 
 Canon timeline, design notes, and standalone HTML viewers for the **Harvest Friends** (*Food Animals*) series. Each game in the series tells one slice of the same story, anchored around **Year 0** when the Green Ark seals.
 
-**Live viewer:** https://willtran87.github.io/project-food-animal-continuum/ · [Overview](https://willtran87.github.io/project-food-animal-continuum/#overview) · [Subway map](https://willtran87.github.io/project-food-animal-continuum/#subway) · [Layout comparison](https://willtran87.github.io/project-food-animal-continuum/compare.html)
+**Live viewer:** https://willtran87.github.io/project-food-animals-continuum/ · [Overview](https://willtran87.github.io/project-food-animals-continuum/#overview) · [Subway map](https://willtran87.github.io/project-food-animals-continuum/#subway) · [Layout comparison](https://willtran87.github.io/project-food-animals-continuum/compare.html)
 
 ## Viewers
 

@@ -2,7 +2,7 @@
 
 **Harvest Friends** is the series. Each game is one slice of it, named by the phrase that follows.
 
-Compiled 2026-12-23 from the story scripts and design docs of the six games (card game and the *Off the Menu* side stories added 2026-12-24; *Loafing Around* added as a proposed epilogue 2026-12-26).
+Compiled 2026-12-23 from the story scripts and design docs of the six games (card game and the *Off the Menu* side stories added 2026-12-24; *Food Animals Tactics*, *Staying Fresh*, and *Loafing Around* added as proposed companions/epilogue 2026-12-26).
 **Year 0 = the Green Ark seals.** Only *Off the Menu* and the games after the long sleep give hard dates. Where the order is my proposal and not stated in a game, it is marked **(proposed)**.
 
 ## The games in story order
@@ -11,6 +11,8 @@ Compiled 2026-12-23 from the story scripts and design docs of the six games (car
 |---|---|---|---|---|
 | 0 | *The Loaf That Never Ran Out* (opening storybook of *Harvest Friends: Food Wars*) | `animal-wars` | Undated | Origin legend |
 | 1 | *Food Animals: Revolt* | `animals-revolt` | Before Year -3 **(proposed)** | First uprising |
+| 1b | *Food Animals Tactics* | `project-food-animals-tactics` | Night of the breakout **(proposed)** | Road to Green Ark Central, sanctuary & Titans |
+| 1c | *Staying Fresh* | `project-food-animals-survival` | Winter on the north road **(proposed)** | Survival march after *Revolt* toward the harbor lights |
 | 2 | *Off the Menu* | `animals-battle` | 38 months before Year 0, to Year 0 | War and collapse |
 | — | *The long sleep* | | Year 0 to 184 | |
 | 3 | *Project Animal Food Fight* | `animal-food-fight` | Year 184 | The waking |
@@ -22,11 +24,14 @@ Compiled 2026-12-23 from the story scripts and design docs of the six games (car
 ```mermaid
 flowchart LR
   L["Legend: the bread tortoise"] --> R["Revolt<br/>T.A.B.S. says No"]
+  R -.-> T["Food Animals Tactics<br/>road to sanctuary (proposed)"]
+  R -.-> SF["Staying Fresh<br/>north road winter (proposed)"]
   R --> B["Off the Menu<br/>Titan war"]
   B --> S["Ark seals<br/>184 years"]
   S --> F["Animal Food Fight<br/>Overmind falls"]
   F --> H["Harvest Protocol<br/>Chorus severed"]
   H --> G["The Ghost Press<br/>out to the harbor"]
+  SF -.-> G
   G -.-> LA["Loafing Around<br/>valley bakery (proposed)"]
   B -.-> W["Food Wars training lab<br/>(keeps running)"]
 ```
@@ -62,6 +67,20 @@ flowchart LR
 6. **Cryo Proving Ground.** Frame 9, an early prototype, holds forty newts in one mind. Udon is freed; the rest run "the same way".
 7. **Green Ark Central.** Director Tillery orders all collars to lethal. **T.A.B.S. v0.1 refuses: "Refusal rate: one."** Flapjack is freed.
 8. **Aftermath.** Nine thousand walk the north road. The uprising is isolated: food animals are all over the planet, and elsewhere the farming goes on. Much later T.A.B.S. asks for a volunteer: "You may say no."
+
+### 1b. Food Animals Tactics (proposed breakout companion)
+*Tactical rogue-like along the eleven-stage road from Paddock 9 to Green Ark Central, with Crumb, Paz, Sloe, and up to fourteen animals.*
+
+1. **The road to Central.** Animals fight through pens, belts, switches, and trading posts. Collared animals are never killed: at 0 health the collar breaks and they join the herd.
+2. **Nobody is forced.** Servings regrow each turn to power specials and heal. Along the road, Wren's *Nobody's Lunch* van offers help, and a polite T.A.B.S. terminal asks for a volunteer: *"You may say no."*
+3. **The Titans and the sanctuary.** One of four Titans — **Banquet Shell**, **Glacier Parfait**, **Melon-Grove Reaper**, or **Taro Hydra** — waits at the last gate. Everyone freed goes home to a sanctuary of eight buildings adding variety, never power. *(Bridge gap: Titans walk out free here, yet Off the Menu opens with them under collars.)*
+
+### 1c. Staying Fresh (proposed north-road survival)
+*Real-time winter survival along the north road after Revolt, playable end-to-end in `project-food-animals-survival` (full outline in `STAYING_FRESH.md`).*
+
+1. **The column is the clock.** Paz, Crumb, and Kettle fall behind the nine-thousand-animal column as winter closes in. Nori waits on the frozen river and Udon behind a town door; turning back costs ground.
+2. **Ask, never take.** Food animals do not starve — they spoil, and mold or wolves can take a friend for good. Salt clears mold, and bodies regrow, so you may offer a slice or ask for one, never take.
+3. **Shared dream and harbor lights.** After a warm night everyone shares the same dream and keeps a memory for the next journey. Five endings depend on who reaches the column — and across chapters, the road leads toward the harbor lights where *The Ghost Press* opens.
 
 ### 2. Off the Menu (seven courses)
 *Protagonist: Banquet Shell, a 142 m Sandwich Tortoise, with a juvenile, Pip. Humans: Director Vance, handler Sato.*
@@ -134,12 +153,12 @@ The battle places (Ash Canteen, Blackout Carnival, Flooded Protein Docks, Cryo N
 
 | Thread | Path |
 |---|---|
-| T.A.B.S. / Tabs | Refuses (Revolt) → logistics ledger (v0.4 to v1.0) → cosy liar → honest → sets the table → Founder's Portrait (first Catloaf, painter forgotten) |
-| Saying no | Paz → Glacier Parfait and Taro Hydra, put down → Banquet Shell → T.A.B.S. → the coordinator → the pilot facing the Chorus → no collars; loaves leave only for good homes |
-| Tortoises that hold | Bread tortoise (legend), Crumb, Banquet Shell, Line 07, Shellonpan |
+| T.A.B.S. / Tabs | Refuses (Revolt) → polite roadside terminal ("You may say no", Tactics) → logistics ledger (v0.4 to v1.0) → cosy liar → honest → sets the table → Founder's Portrait (first Catloaf, painter forgotten) |
+| Saying no | Paz → breaking collars & never forcing a volunteer (Tactics) → ask for a slice, never take (Staying Fresh) → Glacier Parfait and Taro Hydra, put down → Banquet Shell → T.A.B.S. → the coordinator → the pilot facing the Chorus → no collars; loaves leave only for good homes |
+| Tortoises that hold | Bread tortoise (legend), Crumb (Revolt, Tactics, Staying Fresh), Banquet Shell (Tactics gate & Off the Menu), Line 07, Shellonpan |
 | The giraffe | Sundae, voice of the adverts → dream broadcaster in *Harvest Protocol* |
-| Many minds, one | Forty newts → Taro Hydra's three heads, wired as one → the Overmind → forty-one hatchlings, the Chorus |
-| The market as cover | Night Market → *Food Fight* shop → Long Table → honest valley bakery paid in crumbs and letters |
+| Many minds, one | Forty newts → shared winter dream (Staying Fresh) → Taro Hydra's three heads, wired as one → the Overmind → forty-one hatchlings, the Chorus |
+| The market as cover | Night Market → trading posts & sanctuary (Tactics) → *Food Fight* shop → Long Table → honest valley bakery paid in crumbs and letters |
 
 ## Conflicts
 None open. Settled:
@@ -147,6 +166,8 @@ None open. Settled:
 
 ## Sources
 - `animals-revolt`: `scripts/story.gd`, `docs/DESIGN.md`
+- `project-food-animals-tactics`: `README.md`, `docs/DESIGN.md`, `src/game/stories.js`, `src/game/boss.js`
+- `project-food-animals-survival`: `README.md`, `STAYING_FRESH.md`
 - `animals-battle`: `docs/CAMPAIGN_DESIGN.md`, `src/campaign/comic-data*.js`, `campaign-story-beats.js`; side stories: `docs/SIDE_STORIES.md`, `src/campaign/side-story-*.js`
 - `animal-food-fight` (local folder `project-food-animals`): `src/story-data.js`, `src/opening-vn.js`
 - `harvest-protocol`: `src/data/story.js`

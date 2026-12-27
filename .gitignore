@@ -1,2 +1,19 @@
+# OS and editor cruft
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Tooling, browser automation, and crash dumps
 .playwright-mcp/
+.claude/
 *.stackdump
+*.log
+*.tmp
+node_modules/

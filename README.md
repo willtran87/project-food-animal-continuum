@@ -18,6 +18,7 @@ Open either HTML file directly in a browser (fonts and art are embedded, with no
 | [`STAYING_FRESH.md`](STAYING_FRESH.md) | Design outline for *Harvest Friends: Staying Fresh* (proposed, not canon) — real-time winter survival along the north road after *Revolt*, implemented in `project-food-animals-survival` |
 | [`timeline.html`](timeline.html) | Self-contained interactive viewer with chapter jump list, thread filters (`Regrowth`, `War pilots`, `T.A.B.S. / Tabs`, etc.), overview, subway map, thread grid, proposed placements, and conflicts tabs |
 | [`compare.html`](compare.html) | Self-contained side-by-side layout comparison between story chapters (presentation view) and game columns (writing reference) |
+| [`tools/check.mjs`](tools/check.mjs) | Zero-dependency hygiene check for viewer script syntax, Markdown links, local path leaks, LF line endings, and trailing newlines |
 
 ## Series order at a glance
 
@@ -30,3 +31,15 @@ Open either HTML file directly in a browser (fonts and art are embedded, with no
 7. ***Food Wars*** (`animal-wars`) — automated war-frame training lab that kept running after the war *(proposed)*.
 
 See [`TIMELINE.md`](TIMELINE.md) for the complete beat sheet and source file index.
+
+## Checks
+
+Run the zero-dependency repository check (also run by GitHub Actions CI):
+
+```sh
+node tools/check.mjs
+```
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE). The standalone HTML viewers (`timeline.html` and `compare.html`) embed the **Barlow Semi Condensed** font under the SIL Open Font License (OFL).

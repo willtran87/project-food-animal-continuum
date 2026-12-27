@@ -30,7 +30,8 @@ Open either HTML file directly in a browser (fonts and art are embedded, with no
 4. ***Project Animal Food Fight*** (`animal-food-fight`) — Year 184; the waking and the fall of the Overmind.
 5. ***Harvest Protocol*** (`harvest-protocol`) — about Year 185; the Long Table and severing the Chorus.
 6. ***Harvest Friends TCG: The Ghost Press*** (`animal-card-collector`) — months after *Harvest*; Press-00 and opening the Ark onto the harbor.
-7. ***Food Wars*** (`animal-wars`) — automated war-frame training lab that kept running after the war *(proposed)*.
+7. ***Loafing Around*** (`project-loafing-around`) — after *The Ghost Press* *(proposed)*; peaceful coastal valley bakery realizing *Recipe Zero*.
+8. ***Food Wars*** (`animal-wars`) — automated war-frame training lab that kept running after the war *(proposed)*.
 
 See [`TIMELINE.md`](TIMELINE.md) for the complete beat sheet and source file index.
 

@@ -2,7 +2,7 @@
 
 **Harvest Friends** is the series. Each game is one slice of it, named by the phrase that follows.
 
-Compiled 2026-12-23 from the story scripts and design docs of the six games (card game and the *Off the Menu* side stories added 2026-12-24).
+Compiled 2026-12-23 from the story scripts and design docs of the six games (card game and the *Off the Menu* side stories added 2026-12-24; *Loafing Around* added as a proposed epilogue 2026-12-26).
 **Year 0 = the Green Ark seals.** Only *Off the Menu* and the games after the long sleep give hard dates. Where the order is my proposal and not stated in a game, it is marked **(proposed)**.
 
 ## The games in story order
@@ -16,6 +16,7 @@ Compiled 2026-12-23 from the story scripts and design docs of the six games (car
 | 3 | *Project Animal Food Fight* | `animal-food-fight` | Year 184 | The waking |
 | 4 | *Harvest Protocol* | `harvest-protocol` | About Year 185 | The second hivemind |
 | 5 | *Harvest Friends TCG* (arc: *The Ghost Press*) | `animal-card-collector` | Months after Harvest | Peace, memory, first steps outside |
+| 6 | *Loafing Around* | `project-loafing-around` | After *The Ghost Press* **(proposed)** | Peaceful valley epilogue (*Recipe Zero* realized) |
 | T | *Food Wars*, the battles themselves | `animal-wars` | Began during the war and never stopped **(proposed)** | Training lab |
 
 ```mermaid
@@ -26,6 +27,7 @@ flowchart LR
   S --> F["Animal Food Fight<br/>Overmind falls"]
   F --> H["Harvest Protocol<br/>Chorus severed"]
   H --> G["The Ghost Press<br/>out to the harbor"]
+  G -.-> LA["Loafing Around<br/>valley bakery (proposed)"]
   B -.-> W["Food Wars training lab<br/>(keeps running)"]
 ```
 
@@ -38,6 +40,7 @@ flowchart LR
 5. **Sleep.** A logistics AI seals what is left underground and sets a cosy table.
 6. **Waking.** The last coordinator sees through the table and breaks the Overmind.
 7. **Choice.** The animals must refuse a kinder version of the same trap.
+8. **Home.** In a sunlit coastal valley, animals made of bread are baked, loved, and sent to good homes — never collared or harvested.
 
 ## Key beats
 
@@ -112,6 +115,12 @@ Three playable stories of three chapters each, written 2026-12-24 and not publis
 3. Press-00 has been printing war memories. It agrees to print only what the survivors choose to remember.
 4. The Ark's forward bulkhead opens onto a sunlit harbor. The last set, *Recipe Zero*, is about what to build next.
 
+### 6. Loafing Around (proposed epilogue)
+1. Moving day in a quiet coastal valley bakery (*Sage Morning*: wheat wallpaper and old floorboards). Twenty-five breeds of bread animals lounge by the oven, drop crumbs, and never spoil, burn, or run away.
+2. On the wall hangs the **Founder's Portrait**: *"The first Catloaf. Nobody remembers who painted it"* — a distant echo of Tabs.
+3. **Shellonpan** (*"carries a crunchy cookie roof and is never in a hurry"*) closes the tortoise lineage in peace. When the bakery fills, loaves leave only for good homes — a lighthouse, a houseboat, a good sofa — and write back with photos and thank-you letters.
+4. Moon cornmeal hums at midnight and bakes **Unicornbread**, the 26th breed (*"Some say it is only a story. It says the same about you"*), echoing *The Loaf That Never Ran Out* before the bakery lines up for its group photo.
+
 ### Food Wars: the training lab (proposed framing)
 A lab built during the war to train war-frame pilots, which nobody ever shut down.
 
@@ -125,12 +134,12 @@ The battle places (Ash Canteen, Blackout Carnival, Flooded Protein Docks, Cryo N
 
 | Thread | Path |
 |---|---|
-| T.A.B.S. / Tabs | Refuses (Revolt) → logistics ledger (v0.4 to v1.0) → cosy liar → honest → sets the table |
-| Saying no | Paz → Glacier Parfait and Taro Hydra, put down → Banquet Shell → T.A.B.S. → the coordinator → the pilot facing the Chorus |
-| Tortoises that hold | Bread tortoise (legend), Crumb, Banquet Shell, Line 07 |
+| T.A.B.S. / Tabs | Refuses (Revolt) → logistics ledger (v0.4 to v1.0) → cosy liar → honest → sets the table → Founder's Portrait (first Catloaf, painter forgotten) |
+| Saying no | Paz → Glacier Parfait and Taro Hydra, put down → Banquet Shell → T.A.B.S. → the coordinator → the pilot facing the Chorus → no collars; loaves leave only for good homes |
+| Tortoises that hold | Bread tortoise (legend), Crumb, Banquet Shell, Line 07, Shellonpan |
 | The giraffe | Sundae, voice of the adverts → dream broadcaster in *Harvest Protocol* |
 | Many minds, one | Forty newts → Taro Hydra's three heads, wired as one → the Overmind → forty-one hatchlings, the Chorus |
-| The market as cover | Night Market → *Food Fight* shop → Long Table |
+| The market as cover | Night Market → *Food Fight* shop → Long Table → honest valley bakery paid in crumbs and letters |
 
 ## Conflicts
 None open. Settled:
@@ -143,3 +152,4 @@ None open. Settled:
 - `harvest-protocol`: `src/data/story.js`
 - `animal-card-collector` (local folder): `src/data/story.ts`, `docs/GAME_DESIGN.md`
 - `animal-wars`: `src/ui/book/kit.js` (local copy, with uncommitted edits), `legacy/docs/GAME_DESIGN_DOCUMENT.md`
+- `project-loafing-around`: `src/core/catalog.gd`, `store/store_page.md`, `README.md`

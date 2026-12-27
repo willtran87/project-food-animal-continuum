@@ -18,7 +18,7 @@ Open either HTML file directly in a browser (fonts and art are embedded, with no
 |---|---|
 | [`TIMELINE.md`](TIMELINE.md) | Master canon timeline across the series: story order, Mermaid flow, age-by-age beats, side stories, recurring threads, and source pointers |
 | [`STAYING_FRESH.md`](STAYING_FRESH.md) | Design outline for *Harvest Friends: Staying Fresh* (proposed, not canon) — real-time winter survival along the north road after *Revolt*, playable end-to-end in `project-food-animals-survival` |
-| [`timeline.html`](timeline.html) | Self-contained interactive viewer with chapter jump list, thread filters (`Regrowth`, `War pilots`, `T.A.B.S. / Tabs`, etc.), overview, subway map, thread grid, proposed placements, and conflicts tabs |
+| [`timeline.html`](timeline.html) | Self-contained interactive viewer: chapters, to-scale overview with 38-month **War Zoom**, multi-thread **Subway map**, thread grid, proposed diagram with hover-lit arrows, **Cast lens**, **Canon toggle** (`All 11` / `Core 7`), **Quick Search** (`/` or `Ctrl+K`), guided **`▶ Play` tour**, **Artwork Lightbox**, hover tooltips, and **Dark Archive / Warm Parchment** theme |
 | [`compare.html`](compare.html) | Self-contained side-by-side layout comparison between story chapters (presentation view) and game columns (writing reference) |
 | [`tools/check.mjs`](tools/check.mjs) | Zero-dependency hygiene check for viewer script syntax, Markdown links, local path leaks, LF line endings, and trailing newlines |
 

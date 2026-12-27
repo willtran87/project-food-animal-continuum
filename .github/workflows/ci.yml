@@ -1,9 +1,9 @@
 name: CI
 
+# Manual trigger while this repository is private and Actions billing is paused.
+# Re-enable push/pull_request when the repo is made public or billing resumes.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

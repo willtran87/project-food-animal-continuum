@@ -20,7 +20,7 @@ Open either HTML file directly in a browser (fonts and art are embedded, with no
 | [`STAYING_FRESH.md`](STAYING_FRESH.md) | Design outline for *Harvest Friends: Staying Fresh* (proposed, not canon) — real-time winter survival along the north road after *Revolt*, playable end-to-end in `project-food-animals-survival` |
 | [`timeline.html`](timeline.html) | Self-contained interactive viewer: chapters, to-scale overview with 38-month **War Zoom**, multi-thread **Subway map**, thread grid, proposed diagram with hover-lit arrows, **Cast lens**, **Canon toggle** (`All 11` / `Core 7`), **Quick Search** (`/` or `Ctrl+K`), guided **`▶ Play` tour**, **Artwork Lightbox**, hover tooltips, and **Dark Archive / Warm Parchment** theme |
 | [`compare.html`](compare.html) | Self-contained side-by-side layout comparison between story chapters (presentation view) and game columns (writing reference) |
-| [`tools/check.mjs`](tools/check.mjs) | Zero-dependency hygiene check for viewer script syntax, Markdown links, local path leaks, LF line endings, and trailing newlines |
+| [`tools/check.mjs`](tools/check.mjs) | Zero-dependency hygiene check for viewer script syntax, offline self-containment, data integrity, orphaned screenshots, Markdown links, local path leaks, UTF-8 BOM, LF line endings, and trailing newlines |
 
 ## Series order at a glance
 
@@ -39,7 +39,7 @@ See [`TIMELINE.md`](TIMELINE.md) for the complete beat sheet and source file ind
 
 ## Checks
 
-Run the zero-dependency repository check (also run by GitHub Actions CI):
+Run the zero-dependency repository check (also runnable on demand via the CI GitHub Actions workflow):
 
 ```sh
 node tools/check.mjs

@@ -9,6 +9,8 @@ Open either HTML file directly in a browser (fonts and art are embedded, with no
 | Canon timeline viewer (`timeline.html`) | Side-by-side layout comparison (`compare.html`) |
 |---|---|
 | ![Harvest Friends Continuum — interactive chapter timeline viewer](docs/screenshots/timeline.png) | ![Harvest Friends Continuum — side-by-side story chapters and game columns comparison](docs/screenshots/compare.png) |
+| **To-scale series overview (`timeline.html#overview`)** | **Narrative thread subway map (`timeline.html#subway`)** |
+| ![Harvest Friends Continuum — to-scale series overview with Year 0 Ark beacon](docs/screenshots/overview.png) | ![Harvest Friends Continuum — narrative thread subway map with transfer capsules](docs/screenshots/subway.png) |
 
 ## What is in this repo
 

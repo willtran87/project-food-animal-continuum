@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -89,6 +90,256 @@ function extractInlineScripts(html) {
   return scripts;
 }
 
+/**
+ * Pure static parser for JavaScript data literals (arrays, plain objects,
+ * single/double-quoted strings, numbers, booleans, null). Never executes code:
+ * any executable syntax (calls, expressions, identifiers, template literals)
+ * is rejected with a SyntaxError.
+ */
+function parseStaticLiteral(src, startIndex = 0) {
+  let i = startIndex;
+  const len = src.length;
+
+  function skipWsAndComments() {
+    while (i < len) {
+      const ch = src[i];
+      if (ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r') {
+        i += 1;
+      } else if (ch === '/' && src[i + 1] === '/') {
+        i += 2;
+        while (i < len && src[i] !== '\n') i += 1;
+      } else if (ch === '/' && src[i + 1] === '*') {
+        i += 2;
+        const end = src.indexOf('*/', i);
+        if (end < 0) throw new SyntaxError('Unterminated block comment');
+        i = end + 2;
+      } else {
+        break;
+      }
+    }
+  }
+
+  function parseString() {
+    const quote = src[i];
+    i += 1;
+    let out = '';
+    while (i < len) {
+      const ch = src[i];
+      if (ch === quote) {
+        i += 1;
+        return out;
+      }
+      if (ch === '\n' || ch === '\r') {
+        throw new SyntaxError('Unterminated string literal');
+      }
+      if (ch === '\\') {
+        i += 1;
+        if (i >= len) throw new SyntaxError('Unterminated escape sequence');
+        const esc = src[i];
+        i += 1;
+        switch (esc) {
+          case '"': case "'": case '\\': case '/': out += esc; break;
+          case 'n': out += '\n'; break;
+          case 'r': out += '\r'; break;
+          case 't': out += '\t'; break;
+          case 'b': out += '\b'; break;
+          case 'f': out += '\f'; break;
+          case 'v': out += '\v'; break;
+          case '0': out += '\0'; break;
+          case '\n': break;
+          case '\r': if (src[i] === '\n') i += 1; break;
+          case 'x': {
+            const hex = src.slice(i, i + 2);
+            if (!/^[0-9a-fA-F]{2}$/.test(hex)) throw new SyntaxError(`Invalid \\x escape: ${hex}`);
+            out += String.fromCharCode(parseInt(hex, 16));
+            i += 2;
+            break;
+          }
+          case 'u': {
+            if (src[i] === '{') {
+              const close = src.indexOf('}', i + 1);
+              if (close < 0) throw new SyntaxError('Unterminated \\u{} escape');
+              const hex = src.slice(i + 1, close);
+              if (!/^[0-9a-fA-F]{1,6}$/.test(hex)) throw new SyntaxError(`Invalid \\u{} escape: ${hex}`);
+              out += String.fromCodePoint(parseInt(hex, 16));
+              i = close + 1;
+            } else {
+              const hex = src.slice(i, i + 4);
+              if (!/^[0-9a-fA-F]{4}$/.test(hex)) throw new SyntaxError(`Invalid \\u escape: ${hex}`);
+              out += String.fromCharCode(parseInt(hex, 16));
+              i += 4;
+            }
+            break;
+          }
+          default:
+            out += esc;
+            break;
+        }
+      } else {
+        out += ch;
+        i += 1;
+      }
+    }
+    throw new SyntaxError('Unterminated string literal');
+  }
+
+  function parseNumber() {
+    const slice = src.slice(i);
+    const m = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(slice);
+    if (!m) throw new SyntaxError(`Invalid number at offset ${i}`);
+    const after = src[i + m[0].length];
+    if (after && /[A-Za-z0-9_$]/.test(after)) {
+      throw new SyntaxError(`Unexpected token after number at offset ${i}`);
+    }
+    i += m[0].length;
+    const val = Number(m[0]);
+    if (!Number.isFinite(val)) throw new SyntaxError(`Non-finite number: ${m[0]}`);
+    return val;
+  }
+
+  function parseArray() {
+    i += 1; // '['
+    const arr = [];
+    skipWsAndComments();
+    if (src[i] === ']') {
+      i += 1;
+      return arr;
+    }
+    while (i < len) {
+      arr.push(parseValue());
+      skipWsAndComments();
+      if (src[i] === ',') {
+        i += 1;
+        skipWsAndComments();
+        if (src[i] === ']') {
+          i += 1;
+          return arr;
+        }
+      } else if (src[i] === ']') {
+        i += 1;
+        return arr;
+      } else {
+        throw new SyntaxError(`Expected "," or "]" at offset ${i}`);
+      }
+    }
+    throw new SyntaxError('Unterminated array literal');
+  }
+
+  function parseObject() {
+    i += 1; // '{'
+    const obj = Object.create(null);
+    skipWsAndComments();
+    if (src[i] === '}') {
+      i += 1;
+      return obj;
+    }
+    while (i < len) {
+      skipWsAndComments();
+      let key;
+      if (src[i] === '"' || src[i] === "'") {
+        key = parseString();
+      } else {
+        const m = /^[A-Za-z_$][A-Za-z0-9_$]*/.exec(src.slice(i));
+        if (!m) throw new SyntaxError(`Expected object key at offset ${i}`);
+        key = m[0];
+        i += m[0].length;
+      }
+      skipWsAndComments();
+      if (src[i] !== ':') throw new SyntaxError(`Expected ":" after key "${key}" at offset ${i}`);
+      i += 1;
+      obj[key] = parseValue();
+      skipWsAndComments();
+      if (src[i] === ',') {
+        i += 1;
+        skipWsAndComments();
+        if (src[i] === '}') {
+          i += 1;
+          return obj;
+        }
+      } else if (src[i] === '}') {
+        i += 1;
+        return obj;
+      } else {
+        throw new SyntaxError(`Expected "," or "}" at offset ${i}`);
+      }
+    }
+    throw new SyntaxError('Unterminated object literal');
+  }
+
+  function parseKeyword(word, value) {
+    if (src.startsWith(word, i)) {
+      const next = src[i + word.length];
+      if (!next || !/[A-Za-z0-9_$]/.test(next)) {
+        i += word.length;
+        return value;
+      }
+    }
+    return undefined;
+  }
+
+  function parseValue() {
+    skipWsAndComments();
+    if (i >= len) throw new SyntaxError('Unexpected end of data literal');
+    const ch = src[i];
+    if (ch === '[') return parseArray();
+    if (ch === '{') return parseObject();
+    if (ch === '"' || ch === "'") return parseString();
+    if (ch === '-' || (ch >= '0' && ch <= '9')) return parseNumber();
+    const kTrue = parseKeyword('true', true);
+    if (kTrue !== undefined) return kTrue;
+    const kFalse = parseKeyword('false', false);
+    if (kFalse !== undefined) return kFalse;
+    const kNull = parseKeyword('null', null);
+    if (kNull !== undefined) return kNull;
+    throw new SyntaxError(`Disallowed non-literal syntax at offset ${i}: "${src.slice(i, i + 24)}"`);
+  }
+
+  const value = parseValue();
+  skipWsAndComments();
+  return { value, end: i };
+}
+
+function extractConstLiteral(script, name) {
+  const declRe = new RegExp(`(?:^|[;\\n])\\s*const\\s+${name}\\s*=`, 'g');
+  const match = declRe.exec(script);
+  if (!match) {
+    throw new Error(`could not locate static declaration "const ${name} ="`);
+  }
+  const valueStart = match.index + match[0].length;
+  const { value, end } = parseStaticLiteral(script, valueStart);
+  const tail = script[end];
+  if (tail && tail !== ';' && tail !== '\n' && tail !== '\r') {
+    throw new Error(`unexpected trailing tokens after "const ${name}" literal: "${script.slice(end, end + 24)}"`);
+  }
+  return value;
+}
+
+function extractCastMatchers(script) {
+  const startMatch = /(?:^|[;\n])\s*const\s+CAST\s*=\s*\[/.exec(script);
+  if (!startMatch) return null;
+  const listStart = startMatch.index + startMatch[0].length;
+  const listEnd = script.indexOf('\n];', listStart);
+  if (listEnd < 0) return null;
+  const block = script.slice(listStart, listEnd);
+  const entries = [];
+  for (const line of block.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('{')) continue;
+    const nameMatch = /\bname\s*:\s*(['"])((?:\\.|[^\\])*?)\1/.exec(trimmed);
+    const regexMatch = /match\s*:\s*e\s*=>[\s\S]*?\/((?:\\.|[^/\\])+)\/([dgimsuvy]*)\.test/.exec(trimmed);
+    if (!nameMatch || !regexMatch) {
+      throw new Error(`could not statically parse CAST entry: ${trimmed.slice(0, 60)}`);
+    }
+    const threadMatch = /e\[4\]\.includes\(\s*(['"])((?:\\.|[^\\])*?)\1\s*\)/.exec(trimmed);
+    entries.push({
+      name: nameMatch[2],
+      regex: new RegExp(regexMatch[1], regexMatch[2]),
+      thread: threadMatch ? threadMatch[2] : null,
+    });
+  }
+  return entries;
+}
+
 // 1. HTML viewers: existence, inline script syntax, offline URLs, path leaks, data integrity
 for (const rel of htmlFiles) {
   const html = readText(rel);
@@ -98,7 +349,8 @@ for (const rel of htmlFiles) {
   scripts.forEach((code, idx) => {
     scriptCount += 1;
     try {
-      new Function(code);
+      // Compile-only syntax check (never executes the script)
+      new vm.Script(code, { filename: `${rel}#script-${idx + 1}` });
     } catch (err) {
       failures.push(`${rel}: inline script #${idx + 1} syntax error: ${err.message}`);
     }
@@ -121,46 +373,57 @@ for (const rel of htmlFiles) {
     if (!mainScript) {
       failures.push('timeline.html: could not locate data script containing "const ERAS ="');
     } else {
-      const start = mainScript.indexOf('const ERAS = ');
-      const end = mainScript.indexOf('const CH_NUM = ', start);
-      if (start < 0 || end < 0) {
-        failures.push('timeline.html: could not isolate data declarations (ERAS..CH_NUM)');
-      } else {
-        try {
-          const data = new Function(
-            mainScript.slice(start, end) + '; return { ERAS, THREADS, EVENTS, ART, CHAPTERS };'
-          )();
-          const { ERAS, THREADS, EVENTS, ART, CHAPTERS } = data;
-          if (ERAS.length !== CHAPTERS.length) {
-            failures.push(`timeline.html: ERAS (${ERAS.length}) != CHAPTERS (${CHAPTERS.length})`);
-          }
-          for (const [name, cells] of Object.entries(THREADS)) {
-            if (!Array.isArray(cells) || cells.length !== ERAS.length) {
-              failures.push(
-                `timeline.html: THREADS["${name}"] length ${Array.isArray(cells) ? cells.length : 'non-array'} != ERAS (${ERAS.length})`
-              );
-            }
-          }
-          EVENTS.forEach((ev, i) => {
-            const [col, , title, , tags] = ev;
-            if (!Number.isInteger(col) || col < 0 || col >= ERAS.length) {
-              failures.push(`timeline.html: EVENTS[${i}] ("${title}") invalid era index ${col}`);
-            }
-            for (const tag of tags) {
-              if (!Object.prototype.hasOwnProperty.call(THREADS, tag)) {
-                failures.push(`timeline.html: EVENTS[${i}] ("${title}") unknown thread tag "${tag}"`);
-              }
-            }
-          });
-          CHAPTERS.forEach(([pic], col) => {
-            if (pic !== null && !Object.prototype.hasOwnProperty.call(ART, pic)) {
-              failures.push(`timeline.html: CHAPTERS[${col}] references missing ART["${pic}"]`);
-            }
-          });
-          tlSummary = `${ERAS.length} eras/${EVENTS.length} beats/${Object.keys(THREADS).length} threads`;
-        } catch (err) {
-          failures.push(`timeline.html: failed to evaluate data declarations: ${err.message}`);
+      try {
+        const ERAS = extractConstLiteral(mainScript, 'ERAS');
+        const THREADS = extractConstLiteral(mainScript, 'THREADS');
+        const EVENTS = extractConstLiteral(mainScript, 'EVENTS');
+        const ART = extractConstLiteral(mainScript, 'ART');
+        const CHAPTERS = extractConstLiteral(mainScript, 'CHAPTERS');
+
+        if (!Array.isArray(ERAS) || !Array.isArray(CHAPTERS) || !Array.isArray(EVENTS)) {
+          throw new Error('ERAS, EVENTS, and CHAPTERS must be arrays');
         }
+        if (ERAS.length !== CHAPTERS.length) {
+          failures.push(`timeline.html: ERAS (${ERAS.length}) != CHAPTERS (${CHAPTERS.length})`);
+        }
+        for (const [name, cells] of Object.entries(THREADS)) {
+          if (!Array.isArray(cells) || cells.length !== ERAS.length) {
+            failures.push(
+              `timeline.html: THREADS["${name}"] length ${Array.isArray(cells) ? cells.length : 'non-array'} != ERAS (${ERAS.length})`
+            );
+          }
+        }
+        EVENTS.forEach((ev, i) => {
+          const [col, , title, , tags] = ev;
+          if (!Number.isInteger(col) || col < 0 || col >= ERAS.length) {
+            failures.push(`timeline.html: EVENTS[${i}] ("${title}") invalid era index ${col}`);
+          }
+          for (const tag of tags) {
+            if (!Object.prototype.hasOwnProperty.call(THREADS, tag)) {
+              failures.push(`timeline.html: EVENTS[${i}] ("${title}") unknown thread tag "${tag}"`);
+            }
+          }
+        });
+        CHAPTERS.forEach(([pic], col) => {
+          if (pic !== null && !Object.prototype.hasOwnProperty.call(ART, pic)) {
+            failures.push(`timeline.html: CHAPTERS[${col}] references missing ART["${pic}"]`);
+          }
+        });
+        const castMatchers = extractCastMatchers(mainScript);
+        if (castMatchers) {
+          for (const member of castMatchers) {
+            const hits = EVENTS.filter(ev =>
+              (member.thread && Array.isArray(ev[4]) && ev[4].includes(member.thread)) ||
+              member.regex.test(`${ev[2]} ${ev[3]}`)
+            );
+            if (hits.length === 0) {
+              failures.push(`timeline.html: CAST["${member.name}"] matched 0 events`);
+            }
+          }
+        }
+        tlSummary = `${ERAS.length} eras/${EVENTS.length} beats/${Object.keys(THREADS).length} threads`;
+      } catch (err) {
+        failures.push(`timeline.html: failed to statically parse data declarations: ${err.message}`);
       }
     }
   }
@@ -170,23 +433,21 @@ for (const rel of htmlFiles) {
     if (!mainScript) {
       failures.push('compare.html: could not locate data script containing "const G = ["');
     } else {
-      const start = mainScript.indexOf('const ART = ');
-      const end = mainScript.indexOf('const el = ', start);
-      if (start < 0 || end < 0) {
-        failures.push('compare.html: could not isolate data declarations (ART..G)');
-      } else {
-        try {
-          const { ART, G } = new Function(mainScript.slice(start, end) + '; return { ART, G };')();
-          G.forEach((entry, i) => {
-            const [name, , , artKey] = entry;
-            if (!artKey || !Object.prototype.hasOwnProperty.call(ART, artKey)) {
-              failures.push(`compare.html: G[${i}] ("${name}") missing ART key "${artKey}"`);
-            }
-          });
-          cmpSummary = `${G.length} compare entries`;
-        } catch (err) {
-          failures.push(`compare.html: failed to evaluate data declarations: ${err.message}`);
+      try {
+        const ART = extractConstLiteral(mainScript, 'ART');
+        const G = extractConstLiteral(mainScript, 'G');
+        if (!Array.isArray(G)) {
+          throw new Error('G must be an array');
         }
+        G.forEach((entry, i) => {
+          const [name, , , artKey] = entry;
+          if (!artKey || !Object.prototype.hasOwnProperty.call(ART, artKey)) {
+            failures.push(`compare.html: G[${i}] ("${name}") missing ART key "${artKey}"`);
+          }
+        });
+        cmpSummary = `${G.length} compare entries`;
+      } catch (err) {
+        failures.push(`compare.html: failed to statically parse data declarations: ${err.message}`);
       }
     }
   }

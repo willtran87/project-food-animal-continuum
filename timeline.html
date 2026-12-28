@@ -1328,16 +1328,16 @@ const THREAD_COLORS = {
 const VALID_VIEWS = ['timeline','overview','subway','map','proposed','conflicts'];
 
 const CAST = [
-  { name:'Paz', role:'Taco Tiger · Item 114', color:'#ff9e52', match:e => /Paz|Item 114/.test(e[2]+' '+e[3]) },
-  { name:'Crumb', role:'Toast Tortoise · Paddock 9', color:'#f0b84a', match:e => /Crumb/.test(e[2]+' '+e[3]) },
-  { name:'T.A.B.S. / Tabs', role:'Logistics AI → cat shopkeeper', color:'#4fc3e8', match:e => e[4].includes('T.A.B.S. / Tabs') || /T.A.B.S.|Tabs/.test(e[2]+' '+e[3]) },
-  { name:'Banquet Shell', role:'142 m Sandwich Tortoise', color:'#ff6b57', match:e => /Banquet|Atoll weapons|port goes dry|wild harvest|Duel on the bridge|collar breaks|last table/.test(e[2]+' '+e[3]) && (e[0]===2||e[0]===4) },
-  { name:'Sundae', role:'Voice of every advert → broadcaster', color:'#c08cff', match:e => /Sundae|dream broadcaster|misprint/.test(e[2]+' '+e[3]) },
-  { name:'Wren', role:"Nobody's Lunch crew", color:'#5fd39a', match:e => /Wren|Nobody's Lunch/.test(e[2]+' '+e[3]) },
-  { name:'Line 07', role:'Held the canteen doors', color:'#e39a5f', match:e => /Line 07/.test(e[2]+' '+e[3]) },
+  { name:'Paz', role:'Taco Tiger · Item 114', color:'#ff9e52', match:e => /\bPaz\b|Item 114/.test(e[2]+' '+e[3]) },
+  { name:'Crumb', role:'Toast Tortoise · Paddock 9', color:'#f0b84a', match:e => /\bCrumb\b/.test(e[2]+' '+e[3]) },
+  { name:'T.A.B.S. / Tabs', role:'Logistics AI → cat shopkeeper', color:'#4fc3e8', match:e => e[4].includes('T.A.B.S. / Tabs') || /\bT\.A\.B\.S\.|\bTabs\b/.test(e[2]+' '+e[3]) },
+  { name:'Banquet Shell', role:'142 m Sandwich Tortoise', color:'#ff6b57', match:e => /\bBanquet\b|Atoll weapons|port goes dry|wild harvest|Duel on the bridge|collar breaks|last table/.test(e[2]+' '+e[3]) && (e[0]===2||e[0]===4) },
+  { name:'Sundae', role:'Voice of every advert → broadcaster', color:'#c08cff', match:e => /\bSundae\b|dream broadcaster|misprint/.test(e[2]+' '+e[3]) },
+  { name:'Wren', role:"Nobody's Lunch crew", color:'#5fd39a', match:e => /\bWren\b|Nobody's Lunch/.test(e[2]+' '+e[3]) },
+  { name:'Line 07', role:'Held the canteen doors', color:'#e39a5f', match:e => /\bLine 07\b/.test(e[2]+' '+e[3]) },
   { name:'Three Titans', role:'Taro Hydra, Glacier Parfait, Reaper', color:'#ff8fc6', match:e => /Taro Hydra|Glacier Parfait|Melon-Grove|Reaper|Three Voices|Water Keeper|Orchard/.test(e[2]+' '+e[3]) },
-  { name:'Kettle, Nori & Udon', role:'Hamster, Sushi Seal & newt', color:'#8bb8ff', match:e => /Kettle|Nori|Udon|Frame 9/.test(e[2]+' '+e[3]) },
-  { name:'Shellonpan', role:'Cookie-roofed valley tortoise', color:'#a8d878', match:e => /Shellonpan/.test(e[2]+' '+e[3]) },
+  { name:'Kettle, Nori & Udon', role:'Hamster, Sushi Seal & newt', color:'#8bb8ff', match:e => /\b(?:Kettle|Nori|Udon)\b|Frame 9/.test(e[2]+' '+e[3]) },
+  { name:'Shellonpan', role:'Cookie-roofed valley tortoise', color:'#a8d878', match:e => /\bShellonpan\b/.test(e[2]+' '+e[3]) },
 ];
 
 const PITCHES = [
